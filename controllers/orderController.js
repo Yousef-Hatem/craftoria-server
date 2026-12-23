@@ -82,12 +82,11 @@ exports.webhookCheckout = asyncHandler(async (req, res) => {
 
   const sig = req.headers["stripe-signature"];
 
-  console.log(sig);
+  console.log("Stripe signature header present:", Boolean(sig));
 
   let event;
 
   try {
-    console.log(process.env.STRIPE_WEBHOOK_SECRET);
     event = stripe.webhooks.constructEvent(
       req.body,
       sig,
